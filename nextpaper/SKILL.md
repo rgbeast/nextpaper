@@ -1,10 +1,6 @@
 ---
 name: nextpaper
 license: MIT
-metadata:
-  version: "0.1"
-  author: "Grigory I. Rubtsov"
-  organization: "Institute for Nuclear Research of the Russian Academy of Sciences"
 description: Find open theoretical or computational questions from papers or a research field. Independently check novelty and score scientific significance. Also use for blinded arXiv backtests and calibration against expert ratings or citations. Skip requests for solutions, experimental protocols or manuscripts.
 ---
 

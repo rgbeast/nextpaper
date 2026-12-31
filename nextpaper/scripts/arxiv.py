@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 API = "https://export.arxiv.org/api/query?"
-USER_AGENT = "Nextpaper/0.1 (https://github.com/rgbeast/nextpaper)"
+USER_AGENT = "Nextpaper (https://github.com/rgbeast/nextpaper)"
 ATOM = "{http://www.w3.org/2005/Atom}"
 PRIMARY = "{http://arxiv.org/schemas/atom}primary_category"
 IDENTIFIER = r"(?:[0-9]{4}\.[0-9]{4,5}|[a-zA-Z.-]+/[0-9]{7})"

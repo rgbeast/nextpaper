@@ -1,7 +1,5 @@
 # Nextpaper
 
-**Grigory I. Rubtsov** | Institute for Nuclear Research of the Russian Academy of Sciences
-
 **Find open research questions worth pursuing with Codex or OpenCode.**
 
 Give Nextpaper a research direction, a few papers, or both. It searches the literature and proposes questions for a possible next paper. Two independent reviewers then ask whether each question has already been answered and what a credible answer would change. The workflow stops before solving the problem.
@@ -64,4 +62,6 @@ python3 -m unittest discover -s tests
 
 ## License
 
-[MIT](LICENSE) © 2026 Grigory I. Rubtsov
+**Author:** Grigory I. Rubtsov, Institute for Nuclear Research of the Russian Academy of Sciences
+
+This skill is released under the [MIT License](LICENSE).
