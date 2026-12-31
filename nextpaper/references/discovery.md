@@ -2,7 +2,11 @@
 
 ## Search tools
 
-The lead and novelty referee search independently. Use available literature or web search. If unavailable, set `S` to the loaded skill's `scripts` directory and run one search at a time with Python 3.10+ and network access. Never use live search in blind review or a frozen historical corpus.
+The lead and novelty referee search independently. Never use live search in blind review or a frozen historical corpus.
+
+**Live arXiv searches.** Before reading the full text, verify the latest revision in the paper's submission history at `https://arxiv.org/abs/<id>`. Check for withdrawals and corrections. Search results and unversioned URLs can be stale. Open and cite the verified revision using an explicit `vN` URL. If the latest revision is withdrawn or cannot be verified, record the gap.
+
+Use available literature or web search. If unavailable, set `S` to the loaded skill's `scripts` directory and run one search at a time with Python 3.10+ and network access.
 
 ```bash
 python3 "$S/search.py" "weak lensing" --limit 5
