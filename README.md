@@ -10,17 +10,15 @@ Give Nextpaper a research direction, a few papers, or both. It searches the lite
 
 ## Install 0.1
 
-Download [nextpaper-0.1.zip](https://github.com/rgbeast/nextpaper/releases/download/v0.1/nextpaper-0.1.zip) and extract it into `~/.agents/skills/`. The resulting path should be `~/.agents/skills/nextpaper/SKILL.md`. Both [Codex](https://developers.openai.com/codex/skills/) and [OpenCode](https://opencode.ai/docs/skills/) can use this installation.
-
-For a fresh install on macOS or Linux, run the following in a directory where you can download the archive.
+With Node.js and npm installed, run this command in your project directory.
 
 ```sh
-curl -fLO https://github.com/rgbeast/nextpaper/releases/download/v0.1/nextpaper-0.1.zip
-mkdir -p "$HOME/.agents/skills"
-unzip -n nextpaper-0.1.zip -d "$HOME/.agents/skills"
+npx skills add rgbeast/nextpaper
 ```
 
-Start a fresh session. In Codex, invoke `$nextpaper` followed by your topic. In OpenCode, ask it to use the `nextpaper` skill. If you cloned this repository, the installable folder is [nextpaper/](nextpaper/).
+To use Nextpaper across all projects, append `--global` to the command.
+
+Start a fresh session. In [Codex](https://developers.openai.com/codex/skills/), invoke `$nextpaper` followed by your topic. In [OpenCode](https://opencode.ai/docs/skills/), ask it to use the `nextpaper` skill.
 
 ## What you get
 
@@ -42,8 +40,10 @@ The default scope includes theory, simulations and forecasts. Explicitly request
 
 The Python helpers require Python 3.10 or later and use only the standard library. For literature discovery without built-in search, [search.py](nextpaper/scripts/search.py) queries arXiv and Crossref over the network. It returns metadata and links. The [search protocol](nextpaper/references/discovery.md) explains how to verify primary texts and record gaps in coverage.
 
+Run this example from the project root. For a global install, use `~/.agents/` in place of `.agents/`.
+
 ```sh
-python3 "$HOME/.agents/skills/nextpaper/scripts/search.py" "fast radio bursts" --limit 5
+python3 .agents/skills/nextpaper/scripts/search.py "fast radio bursts" --limit 5
 ```
 
 ## Optional blinded evaluation
