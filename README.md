@@ -6,7 +6,7 @@ Give Nextpaper a research direction, a few papers, or both. It searches the lite
 
 ### Example prompt
 
-> Use the nextpaper skill to propose five research questions about repeating and apparently nonrepeating fast radio bursts. Allow theory and published observations. For each question, explain what we would learn even if the expected difference disappears.
+> Use the nextpaper skill to propose five research questions about repeating and apparently nonrepeating fast radio bursts. Allow theory and published observations.
 
 ## Install 0.1
 
