@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nextpaper"
+  short_description: "Find and assess open research questions"
+  default_prompt: "Use $nextpaper to map the literature and rank open theoretical questions in my field."
