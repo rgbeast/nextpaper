@@ -1,6 +1,6 @@
 # Nextpaper
 
-**Find open research questions worth pursuing with Codex or OpenCode.**
+**Find open research questions worth pursuing.**
 
 Give Nextpaper a research direction, a few papers, or both. It searches the literature and proposes questions for a possible next paper. Two independent reviewers then ask whether each question has already been answered and what a credible answer would change. The workflow stops before solving the problem.
 
