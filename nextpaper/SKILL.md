@@ -1,14 +1,12 @@
 ---
 name: nextpaper
 license: MIT
-description: Find open theoretical or computational questions from papers or a research field. Independently check novelty and score scientific significance. Also use for blinded arXiv backtests and calibration against expert ratings or citations. Skip requests for solutions, experimental protocols or manuscripts.
+description: Find open theoretical or computational questions from papers or a research field. Independently check novelty and score scientific significance. Skip requests for solutions, experimental protocols or manuscripts.
 ---
 
 # Nextpaper
 
 Formulate research questions. Stop before solving them. All agents must avoid derivations, scientific calculations, proof strategies, experimental designs, manuscript drafting and invented results. Give no publication odds.
-
-For retrospective review, human ratings, calibration or testing, use the [benchmark protocol](references/benchmark.md). Keep the reviewer isolated from the source paper, literature search and coordinator's context. Otherwise use discovery.
 
 ## Discovery
 
@@ -23,4 +21,4 @@ For retrospective review, human ratings, calibration or testing, use the [benchm
 
 Reserve claims of exceptional potential for questions that could overturn a specific inference. Identify who relies on it and what a null result would teach. State specialist value where appropriate.
 
-Keep significance separate from novelty, feasibility and citations. Treat expert ratings as uncertain. Use raw scores unless a human calibration has been validated for the same domain and rubric. Always retain the raw scores.
+Report the raw significance scores. Keep significance separate from novelty, feasibility and citations.

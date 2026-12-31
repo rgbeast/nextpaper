@@ -2,7 +2,7 @@
 
 ## Search tools
 
-The lead and novelty referee search independently. Never use live search in blind review or a frozen historical corpus.
+The lead and novelty referee search independently. When restricted to a fixed corpus, search only within it.
 
 **Live arXiv searches.** Before reading the full text, verify the latest revision in the paper's submission history at `https://arxiv.org/abs/<id>`. Check for withdrawals and corrections. Search results and unversioned URLs can be stale. Open and cite the verified revision using an explicit `vN` URL. If the latest revision is withdrawn or cannot be verified, record the gap.
 
@@ -28,7 +28,7 @@ Work from a named scope and an as-of date. Keep a compact search log. Record sou
 
 Ask what would still be uncertain if the named technical construction disappeared. Where possible, lead with that uncertainty and put model restrictions in the scope. Check why the variation matters to a live alternative, an accepted assumption or the validity of a prediction. A consistency question can qualify on those grounds.
 
-When a reviewer cannot recover the connection, check the supporting literature. If the connection is documented, clarify the pitch once and obtain a fresh independent review under a new ID. Preserve the old review. If the new wording introduces a stronger scientific claim, send it through the full novelty check too. Do not invent an application or reward a polished rewrite for its own sake. These revisions are for discovery only. Keep benchmark cards frozen.
+When a reviewer cannot recover the connection, check the supporting literature. If the connection is documented, clarify the pitch once and obtain a fresh independent review under a new ID. Preserve the old review. If the new wording introduces a stronger scientific claim, send it through the full novelty check too. Do not invent an application or reward a polished rewrite for its own sake.
 
 ## Independent novelty referee
 

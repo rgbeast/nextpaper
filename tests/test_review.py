@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from nextpaper.scripts import review
+from benchmark.scripts import review
 
 
 def events(*extra, omit=None, **changes):

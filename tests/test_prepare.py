@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from nextpaper.scripts import prepare
+from benchmark.scripts import prepare
 
 
 class PrepareTests(unittest.TestCase):

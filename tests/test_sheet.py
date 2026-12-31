@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "nextpaper" / "scripts" / "sheet.py"
+SCRIPT = ROOT / "benchmark" / "scripts" / "sheet.py"
 CARD = dict(case_id="Q1", question="Can X < Y?", scope="Study A & B.")
 
 

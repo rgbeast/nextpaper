@@ -7,7 +7,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from nextpaper.scripts import arxiv
+from benchmark.scripts import arxiv
+from nextpaper.scripts import arxiv_api
 
 
 def feed(key="2601.12345v1", abstract="Original α", category="astro-ph.CO"):
@@ -27,7 +28,7 @@ class ArxivTests(unittest.TestCase):
             path = Path(folder) / "in.xml"
             path.write_text(feed(), encoding="utf-8")
             cmd = [sys.executable, arxiv.__file__, "--atom", str(path)]
-            result = subprocess.run(cmd, capture_output=True, check=True)
+            result = subprocess.run(cmd, cwd=folder, capture_output=True, check=True)
             self.assertEqual(json.loads(result.stdout), dict(id="2601.12345v1", date="2026-01-01",
                              title="Title", abstract="Original α", category="astro-ph.CO"))
 
@@ -53,11 +54,11 @@ class ArxivTests(unittest.TestCase):
         self.assertEqual(query.call_args.kwargs["id_list"], "2601.12345v1")
         self.assertEqual([r["abstract"] for r in result], ["Original α"])
 
-    @patch.object(arxiv.time, "sleep")
-    @patch.object(arxiv, "urlopen")
+    @patch.object(arxiv_api.time, "sleep")
+    @patch.object(arxiv_api, "urlopen")
     def test_throttle(self, urlopen, sleep):
-        urlopen.side_effect = arxiv.HTTPError(arxiv.API, 429, "Too many requests", {}, None)
+        urlopen.side_effect = arxiv_api.HTTPError(arxiv_api.API, 429, "Too many requests", {}, None)
         with self.assertRaisesRegex(ValueError, "rate limit"):
-            arxiv.query(id_list="2601.12345v1")
+            arxiv_api.query(id_list="2601.12345v1")
         sleep.assert_called_once_with(3)
         urlopen.assert_called_once()

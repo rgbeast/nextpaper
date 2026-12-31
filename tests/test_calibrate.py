@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "nextpaper" / "scripts" / "calibrate.py"
+SCRIPT = ROOT / "benchmark" / "scripts" / "calibrate.py"
 PREDICTIONS = "case_id,depth,reach,information,leverage,rubric"
 
 

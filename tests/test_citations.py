@@ -5,7 +5,7 @@ import io
 import unittest
 from unittest.mock import patch
 
-from nextpaper.scripts import citations
+from benchmark.scripts import citations
 
 
 START = date(2024, 2, 15)

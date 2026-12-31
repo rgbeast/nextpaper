@@ -14,13 +14,12 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
 if __package__:
-    from . import arxiv
+    from . import arxiv_api as arxiv
 else:
-    import arxiv
+    import arxiv_api as arxiv
 
 
 def current_arxiv(params):
-    # Use the shared, rate-limited Atom reader. The benchmark collector forces v1.
     entries, total = arxiv.query(**params)
     rows = []
     for entry in entries:

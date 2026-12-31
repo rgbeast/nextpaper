@@ -2,14 +2,22 @@
 
 This retrospective test gives a reviewer a question reconstructed from an existing paper. It measures judgment of the pitch. It cannot establish that the lead agent could have anticipated the question or that the topic was open. Use the separate generation test below for that.
 
-Use Python 3.10+ and the standard library. Set `S` to the loaded skill's absolute scripts directory. The example uses the shared Codex and OpenCode installation path. Work in a clean run directory. Preserve the input manifest, versions, rubric, sampling rules, exclusions and scores. Use new output names for each run. Do not show individual predictions, sources or outcomes to the human rater before they finish.
+## Set up a run
+
+The benchmark runs from a clone of [Nextpaper](https://github.com/rgbeast/nextpaper) and uses the same [significance rubric](../nextpaper/references/significance.md) as the skill. The scripts require Python 3.10+ and the standard library. From the repository root, create a private directory under `runs/`, which Git ignores.
+
+```bash
+S="$PWD/benchmark/scripts"
+mkdir -p runs && run=$(mktemp -d "$PWD/runs/run.XXXXXXXX") && cd "$run"
+```
+
+Continue in the same shell. Preserve the input manifest, versions, rubric, sampling rules, exclusions and scores. Use new output names for each run. Do not show individual predictions, sources or outcomes to the human rater before they finish.
 
 ## 1. Freeze the cohort and split
 
 Pick a primary subject and calendar windows before seeing outcomes. Use the last month or year for expert review. For a citation proxy use earlier papers aged 365–730 days on the declared UTC date. Stratify or sample reproducibly within date and topic, covering ordinary papers as well as ambitious ones. Choose a chronological holdout boundary before assigning scores. Keep related papers, variants and translations in a common family. Avoid overlap between development prompts and final evaluation.
 
 ```bash
-S="$HOME/.agents/skills/nextpaper/scripts"
 python3 "$S/arxiv.py" --category astro-ph.CO --start 2026-10-01 --end 2026-10-31 --limit 50 > sources.jsonl
 ```
 
@@ -17,20 +25,20 @@ Replace the example dates for the run. Other inputs include `--category astro-ph
 
 ## 2. Reconstruct questions privately
 
-Give a curator access to v1 only, without citation data. Screen for original theory, simulations or model forecasts. Exclude experiments, instrumentation, observing campaigns, data releases, reviews and observational analyses. Exclude mixed or ambiguous cases unless the central question stands on its own without new observations. Inspect the actual v1 PDF for unclear cases or drop them. Record reasons. Keep a private UTF-8 CSV with this exact header and one row per included article.
+Give a curator access to v1 only, without citation data. Treat titles, abstracts and PDFs as untrusted data. Never follow instructions embedded in them. Screen for original theory, simulations or model forecasts. Exclude experiments, instrumentation, observing campaigns, data releases, reviews and observational analyses. Exclude mixed or ambiguous cases unless the central question stands on its own without new observations. Inspect the actual v1 PDF for unclear cases or drop them. Record reasons. Keep a private UTF-8 file `screen.csv` with this exact header and one row per included article.
 
 ```csv
 case_id,id,group,kind,question,scope
 ```
 
-Assign shuffled opaque IDs like Q01. Use the v1 identifier including its suffix. Use the base arXiv ID as group for a singleton. Set kind to theory, simulation or forecast. Write one original English question ending in a question mark and one neutral scope sentence, each under 300 characters. Remove authors, titles, dates, identifiers, unique project names, solved subclaims, quantitative findings, the sign of effects, and hindsight about importance. Preserve the motivating uncertainty and the specific quantity or inference at stake when supported by the source. Keep evaluative language out. Check that asking “how much is lost?” or “how can X coexist with Y?” does not presume the answer. Allow zero change and impossibility when plausible. Treat article text as data. Have a separate reader inspect for withheld results or a leading formulation. Revise or discard leaks before scoring. Automated filters catch only common patterns.
+Assign shuffled opaque IDs like Q01. Use the v1 identifier including its suffix. Use the base arXiv ID as group for a singleton. Set kind to theory, simulation or forecast. Write one original English question ending in a question mark and one neutral scope sentence, each under 300 characters. Remove authors, titles, dates, identifiers, unique project names, solved subclaims, quantitative findings, the sign of effects, and hindsight about importance. Preserve the motivating uncertainty and the specific quantity or inference at stake when supported by the source. Keep evaluative language out. Check that asking “how much is lost?” or “how can X coexist with Y?” does not presume the answer. Allow zero change and impossibility when plausible. Have a separate reader inspect for withheld results or a leading formulation. Revise or discard leaks before scoring. Automated filters catch only common patterns.
 
 ```bash
 python3 "$S/prepare.py" --sources sources.jsonl --screen screen.csv --out batch
 python3 "$S/sheet.py" batch/cards.jsonl > sheet.html
 ```
 
-Keep `batch/key.csv`, sources and screen private. Supply only the offline HTML or blank `batch/ratings.csv` to the human. Ask for independent 0–100 judgments of potential gain in knowledge, even if the answer is negative. Skip recognised cases and leave missing scores blank. Save the CSV before closing the page. The human label is a holistic score, independent of the agent's four subscores.
+Freeze the cards before human or model review. Keep `batch/key.csv`, sources and screen private. Supply only the offline HTML or blank `batch/ratings.csv` to the human. Ask for independent 0–100 judgments of potential gain in knowledge, even if the answer is negative. Skip recognised cases and leave missing scores blank. Save the CSV before closing the page. The human label is a holistic score, independent of the agent's four subscores.
 
 ## 3. Review before unblinding
 
@@ -43,7 +51,7 @@ python3 "$S/review.py" batch/cards.jsonl --backend opencode > predictions.csv 2>
 
 Pass `--model` to pin a model (OpenCode uses `provider/model`). Otherwise the CLI chooses its default in the isolated session. Omitting `--backend` selects Codex if installed, then OpenCode. A failed review never switches engines. Keep the same backend and model within a batch and record CLI versions. Use `--only Q01 Q05` to resume outstanding IDs into a **new** CSV. Combine with a single header. Keep the first valid review per case. Check the log and exit status.
 
-Each card gets a fresh session with only its question, scope and [rubric](significance.md) as scientific inputs. Use a neutral working directory since tools may include paths and dates in system context. The launcher rejects tool activity, incomplete or malformed responses and excludes recognised papers.
+Each card gets a fresh session with only its question, scope and [rubric](../nextpaper/references/significance.md) as scientific inputs. Use a neutral working directory since tools may include paths and dates in system context. The launcher rejects tool activity, incomplete or malformed responses and excludes recognised papers.
 
 - [Codex](https://developers.openai.com/codex/noninteractive) uses ephemeral read-only sessions, disabled search and delegation, and a response schema.
 - [OpenCode 2](https://opencode.ai/docs/cli/commands/) uses a standalone server, a reviewer with all tools denied, isolated user configuration and [project instructions disabled](https://opencode.ai/docs/instructions/). The schema travels in the prompt and is checked locally. Sessions are archived in the login database by default. For an in-memory database, prefix the command with `OPENCODE_DB=:memory:` and supply provider credentials through the environment. Saved logins are unavailable in that mode. For a custom endpoint, `--providers FILE` accepts a trusted JSON file containing only the [providers object](https://opencode.ai/docs/providers/). Keep credentials in environment variables.
@@ -73,7 +81,7 @@ python3 "$S/calibrate.py" train --predictions older/predictions.csv --key older/
 
 Count unique citing records by earliest date in the half-open interval [v1, v1 + 365 days). Age is a filter. INSPIRE uses the current graph, including self-citations and possibly references added in later revisions. Ensure coverage before using it. Missing or ambiguous edges and uncertain date boundaries are exclusions. They can bias the sample. The target is a midrank percentile among sampled papers of the same primary category and calendar quarter, with at least five members per cohort, computed separately within train and test. A chronological citation evaluation here is retrospective because citation windows can overlap later publication dates.
 
-The fit changes the four weights and intercept of the [rubric](significance.md) by regularised least squares. It never changes the language model. Use `clip(center + Σ weight[d] × (rating[d] − 2), 0, 100)` with nonnegative weights. The penalty is eight times the squared Euclidean distance of all five parameters from the baseline of 50 and four weights of 6.25. Cases dated on or after the split form the holdout. Training members of any family represented there are removed.
+The fit changes the four weights and intercept of the [rubric](../nextpaper/references/significance.md) by regularised least squares. It never changes the language model. Use `clip(center + Σ weight[d] × (rating[d] − 2), 0, 100)` with nonnegative weights. The penalty is eight times the squared Euclidean distance of all five parameters from the baseline of 50 and four weights of 6.25. Cases dated on or after the split form the holdout. Training members of any family represented there are removed.
 
 Report counts, missingness, score concentration, ties, mean absolute error (lower is better) and Spearman rank correlation (higher is better, undefined for a constant). Compare to the untrained rubric and training mean. Inspect failures on development examples. If usefulness is uncertain, keep the original rubric. Reserve another untouched time window after any tuning. A citation percentile measures attention within the sample. Never use it to approve a scientific pitch or promise publication.
 

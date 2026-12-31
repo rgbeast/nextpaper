@@ -8,7 +8,7 @@ Give Nextpaper a research direction, a few papers, or both. It searches the lite
 
 > Use the nextpaper skill to propose five research questions about repeating and apparently nonrepeating fast radio bursts. Allow theory and published observations.
 
-## Install 0.1.1
+## Install 0.1.2
 
 With Node.js and npm installed, run this command in your project directory.
 
@@ -46,9 +46,9 @@ Run this example from the project root. For a global install, use `~/.agents/` i
 python3 .agents/skills/nextpaper/scripts/search.py "fast radio bursts" --limit 5
 ```
 
-## Optional blinded evaluation
+## Benchmark
 
-The [benchmark protocol](nextpaper/references/benchmark.md) covers retrospective arXiv reviews, an offline expert rating form and calibration against human judgments. First-year citations are a separate diagnostic. A retrospective review tests how the agent judges a question. Predicting which questions researchers will ask next requires a separate test.
+The `npx` installation excludes the [benchmark](benchmark/README.md). Clone this repository to collect first submissions to arXiv (`v1`), generate an offline expert rating form and compare blinded scores with human judgments. First-year citations are a separate diagnostic.
 
 Each blinded review launches a fresh Codex or OpenCode 2 CLI session using the selected provider's quota. Review the protocol for configuration, data handling and limits on isolation before running a batch.
 

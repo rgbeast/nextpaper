@@ -15,7 +15,7 @@ if __package__:
 else:
     from calibrate import DIMS, RUBRIC
 
-RUBRIC_PATH = Path(__file__).resolve().parents[1] / "references" / "significance.md"
+RUBRIC_PATH = Path(__file__).resolve().parents[2] / "nextpaper" / "references" / "significance.md"
 BASIS = ("explicit", "inferred", "unclear")
 FIELDS = ("case_id", *DIMS, "assessment", "basis", "rubric")
 
